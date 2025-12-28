@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  webnode:
+    image: ghcr.io/obviouslyadesh/webnode:1.0 # Pulls your pre-built image
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URL=//admin:password@mongodb:27017
+    depends_on:
+      - mongodb
+
+  # MongoDB Database
+  mongodb:
+    image: mongo
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+
+  # Web Interface (Mongo Express)
+  mongo-express:
+    image: mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=password
+      - ME_CONFIG_MONGODB_SERVER=mongodb
