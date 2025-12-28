@@ -45,6 +45,8 @@ app.get('/get-profile', async (req, res) => {
 });
 
 // DYNAMIC PORT
+const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
